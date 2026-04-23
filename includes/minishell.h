@@ -6,7 +6,7 @@
 /*   By: burozdem <burozdem@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 15:50:31 by ycakmakc          #+#    #+#             */
-/*   Updated: 2026/04/22 20:17:27 by burozdem         ###   ########.fr       */
+/*   Updated: 2026/04/23 19:46:15 by burozdem         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,11 @@ typedef struct s_shell
 {
 	char			**envp;
 	t_list			*gc;
+	char			*input;
 }					t_shell;
+
+int					builtin_cd(t_cmd *cmd, t_shell *shell);
+int					builtin_exit(t_cmd *cmd, t_shell *shell);
 
 /* GC */
 void				*gc_malloc(size_t size, t_list **gc);
@@ -150,7 +154,6 @@ int					builtin_unset(t_cmd *cmd, t_shell *shell);
 
 /* EXECUTOR/BUILTIN_CD_EXIT.C */
 int					builtin_cd(t_cmd *cmd, t_shell *shell);
-int					builtin_exit(t_cmd *cmd);
 
 /* EXECUTOR/BUILTIN_EXPORT.C */
 int					builtin_export(t_cmd *cmd, t_shell *shell);
